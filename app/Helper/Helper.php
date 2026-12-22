@@ -161,10 +161,10 @@ class Helper
             if ($event->bexio_offer_id) {
                 $offer = '<i class="fa-regular fa-circle-check" style="color:darkseagreen"></i> '.'<a target="_blank" href="https://office.bexio.com/index.php/kb_offer/show/id/'.$event['bexio_offer_id'].'">Angebot</a> ';
                 switch ($event->contract_status_id) {
-                    case ContractState::AngebotErstellt :
+                    case ContractState::AngebotErstellt:
                         $offer .= 'erstellt';
                         break;
-                    case ContractState::AngebotVersendet :
+                    case ContractState::AngebotVersendet:
                         $offer .= 'erstellt & versendet';
                         break;
                     default:
