@@ -206,7 +206,7 @@ Abweichungen in Diagrammen (ApexCharts) von einzelnen Pixeln sind Kantenglättun
 - `EXCLUDED`: bewusst nicht aufgerufene Routen mit Grund. `KNOWN_ISSUES`: bekannte Serverfehler; der Test wird rot, wenn ein neuer dazukommt oder ein bekannter behoben ist.
 - Findet nur Abstürze. Berechtigungen prüft `Security/RoleAccessTest`.
 
-**[`PagesRenderTest`](Feature/Smoke/PagesRenderTest.php)**: liest die Links aus der Admin-Navigation pro Rolle (Team 5, Verwalter 10, Admin 20) und erwartet für jede 200; dazu die öffentlichen Seiten.
+**[`PagesRenderTest`](Feature/Smoke/PagesRenderTest.php)**: liest die Links aus der Admin-Navigation pro Rolle (Team 5, Verwalter 12, Admin 20) und erwartet für jede 200; dazu die öffentlichen Seiten.
 
 ### Öffentliche Formulare
 
@@ -271,7 +271,7 @@ Abweichungen in Diagrammen (ApexCharts) von einzelnen Pixeln sind Kantenglättun
 
 **[`AdminEventStoreTest`](Feature/AdminEventStoreTest.php)**: Formular "Buchung erstellen" im Admin: Buchung mit Positionen (Hausmiete, Personen, Parkplätze mit 0), Telefon für die Suche, externe Buchungs-Nr., interne Buchung ohne Nächte als Tagesbuchung mit Eintrag im Google-Kalender. Unvollständiges Formular und Ende vor Start werden abgewiesen, ohne halb angelegte Buchung (vorher Serverfehler nach dem Anlegen).
 
-**[`AdminContentTest`](Feature/AdminContentTest.php)**: Inhaltspflege (nur Admin) je Bereich anlegen, ändern, löschen: Räume, Bewertungen, FAQ-Kapitel, FAQ, Geschichte, Personen, Checkpoints; dazu Preisliste (in Buchungen verwendete Positionen werden nicht gelöscht), Albumbild, Startseiten-Texte. Löschen klappt auch, wenn die Bilddatei fehlt. Bilder landen in einem temporären `public/`.
+**[`AdminContentTest`](Feature/AdminContentTest.php)**: Inhaltspflege je Bereich anlegen, ändern, löschen: Räume, Bewertungen, FAQ-Kapitel, FAQ, Geschichte, Personen, Checkpoints; dazu Preisliste (in Buchungen verwendete Positionen werden nicht gelöscht), Albumbild, Startseiten-Texte. Löschen klappt auch, wenn die Bilddatei fehlt. Bilder landen in einem temporären `public/`.
 
 **[`DoorCodeTest`](Feature/DoorCodeTest.php)**: Besucher in Glutz anlegen bzw. wiederverwenden, Code setzen, Hauseingang vom Anreisetag 00:00 bis Abreisetag 23:59 freigeben; vergebener Code, ungültiger Code, Glutz nicht erreichbar (JSON-Fehler 502).
 
@@ -363,7 +363,8 @@ Die festen IDs aus dem früheren `config/status.php` sind PHP-Enums in `app/Enum
 | Buchungen ansehen (Kalender, Liste) | ✅ | ✅ | ✅ |
 | Buchungen bearbeiten, erstellen, löschen, Mails, Türcode | ✅ | ✅ | ❌ |
 | Kontakte, Bewerbungen | ✅ | ✅ | ❌ |
-| Inhalte (Homepage, FAQ, Bilder, Preise, Personen, Testimonials) | ✅ | ❌ | ❌ |
+| Inhalte (Homepage, Bilder, Preise, Personen, Testimonials) | ✅ | ❌ | ❌ |
+| FAQ und FAQ-Kapitel | ✅ | ✅ | ❌ |
 | Zimmer und Checkpoints | ✅ | ✅ | ❌ |
 | Newsletter, Exporte | ✅ | ✅ | ❌ |
 | Eigenes Profil | ✅ | ✅ | ✅ |

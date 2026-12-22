@@ -34,7 +34,7 @@ class RoleAccessTest extends TestCase
             'users index' => ['GET', '/admin/users', 'team'],
             'own profile' => ['GET', '/admin/users/{self}/edit', 'team'],
 
-            // Verwalter: Buchungen bearbeiten, Anfragen, Bewerbungen, Checkliste, Newsletter, Exporte
+            // Verwalter: Buchungen bearbeiten, Anfragen, Bewerbungen, Checkliste, FAQ, Newsletter, Exporte
             'events create' => ['GET', '/admin/events/create', 'verwalter'],
             'events edit' => ['GET', '/admin/events/{event}/edit', 'verwalter'],
             'bookings export' => ['GET', '/admin/bookings/export-csv', 'verwalter'],
@@ -51,6 +51,9 @@ class RoleAccessTest extends TestCase
             'rooms edit' => ['GET', '/admin/rooms/{room}/edit', 'verwalter'],
             'checkpoints index' => ['GET', '/admin/checkpoints', 'verwalter'],
             'checkpoints edit' => ['GET', '/admin/checkpoints/{checkpoint}/edit', 'verwalter'],
+            'faqs index' => ['GET', '/admin/faqs', 'verwalter'],
+            'faqs table' => ['GET', '/faqs/datatable', 'verwalter'],
+            'faq chapters index' => ['GET', '/admin/faq_chapters', 'verwalter'],
 
             // Admin: Inhalte und Benutzerverwaltung
             'homepages index' => ['GET', '/admin/homepages', 'admin'],
@@ -59,9 +62,6 @@ class RoleAccessTest extends TestCase
             'testimonials index' => ['GET', '/admin/testimonials', 'admin'],
             'people index' => ['GET', '/admin/people', 'admin'],
             'histories index' => ['GET', '/admin/histories', 'admin'],
-            'faqs index' => ['GET', '/admin/faqs', 'admin'],
-            'faqs table' => ['GET', '/faqs/datatable', 'admin'],
-            'faq chapters index' => ['GET', '/admin/faq_chapters', 'admin'],
             'pricelist index' => ['GET', '/admin/positions', 'admin'],
             'other user edit' => ['GET', '/admin/users/{other}/edit', 'admin'],
             'maintenance' => ['GET', '/admin/maintenance', 'admin'],
@@ -92,10 +92,10 @@ class RoleAccessTest extends TestCase
             'checkpoints store' => ['POST', '/admin/checkpoints', 'verwalter'],
             'newsletter update' => ['PATCH', '/admin/newsletter/{newsletter}', 'verwalter'],
             'newsletter destroy' => ['DELETE', '/admin/newsletter/{newsletter}', 'verwalter'],
+            'faqs store' => ['POST', '/admin/faqs', 'verwalter'],
 
             'homepage update' => ['PATCH', '/admin/homepages/1', 'admin'],
             'pricelist update' => ['PATCH', '/admin/positions/{position}', 'admin'],
-            'faqs store' => ['POST', '/admin/faqs', 'admin'],
             'users store' => ['POST', '/admin/users', 'admin'],
             'other user update' => ['PATCH', '/admin/users/{other}', 'admin'],
             'other user destroy' => ['DELETE', '/admin/users/{other}', 'admin'],
@@ -166,8 +166,8 @@ class RoleAccessTest extends TestCase
         $s = BookingScenario::create();
         $links = [
             'team' => [route('admin.events.index'), route('admin.bookings'), route('users.index')],
-            'verwalter' => [route('admin.contacts.index'), route('newsletter.index'), route('rooms.index'), route('applications.index')],
-            'admin' => [route('homepages.index'), route('positions.index'), route('faqs.index')],
+            'verwalter' => [route('admin.contacts.index'), route('newsletter.index'), route('rooms.index'), route('applications.index'), route('faqs.index')],
+            'admin' => [route('homepages.index'), route('positions.index')],
         ];
 
         foreach (['admin', 'verwalter', 'team'] as $role) {

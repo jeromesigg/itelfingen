@@ -123,7 +123,7 @@ class XssTest extends TestCase
     public function test_only_known_columns_are_rendered_as_html(string $component, array $expected): void
     {
         $source = file_get_contents(resource_path('js/components/'.$component));
-        preg_match_all("/columnHelper\.accessor\('(\w+)', \{\s*meta: \{ html: true \}/", $source, $matches);
+        preg_match_all("/columnHelper\.accessor\('(\w+)', \{\s*meta: \{ html: true\b/", $source, $matches);
 
         $this->assertEqualsCanonicalizing($expected, $matches[1]);
     }
