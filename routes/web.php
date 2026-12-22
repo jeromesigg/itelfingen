@@ -64,7 +64,7 @@ Route::group(['middleware' => 'role:team'], function () {
     Route::get('admin/users/download/{user}', ['as' => 'download_signature', 'uses' => 'AdminUserController@get_signature']);
 });
 
-// Verwalter und Admin: Buchungen bearbeiten, Anfragen, Bewerbungen, Checkliste, Newsletter, Exporte
+// Verwalter und Admin: Buchungen bearbeiten, Anfragen, Bewerbungen, Checkliste, FAQ, Newsletter, Exporte
 Route::group(['middleware' => 'role:verwalter'], function () use ($crudOnIndex) {
     Route::get('/admin/bookings/export-csv', ['as' => 'admin.exportcsv', 'uses' => 'AdminController@exportCSV']);
     // Bemerkung und Mail-Text auf der Buchungsseite (gespeichert in der Homepage)
@@ -93,6 +93,9 @@ Route::group(['middleware' => 'role:verwalter'], function () use ($crudOnIndex) 
     Route::post('admin/push-subscriptions/test', 'PushSubscriptionController@test')->name('admin.push-subscriptions.test');
     Route::resource('admin/checkpoints', 'AdminCheckpointController')->only($crudOnIndex);
     Route::resource('admin/rooms', 'AdminRoomsController')->only($crudOnIndex);
+    Route::resource('admin/faqs', 'AdminFaqController')->only($crudOnIndex);
+    Route::get('faqs/datatable', ['as' => 'faqs.CreateDataTablesTanStack', 'uses' => 'AdminFaqController@createDataTablesTanStack']);
+    Route::resource('admin/faq_chapters', 'AdminFaqChapterController')->only($crudOnIndex);
 });
 
 // Nur Admin: Inhalte der Webseite und Benutzerverwaltung
@@ -102,9 +105,6 @@ Route::group(['middleware' => 'role:admin'], function () use ($crudOnIndex) {
     Route::resource('admin/testimonials', 'AdminTestimonialController')->only($crudOnIndex);
     Route::resource('admin/people', 'AdminPersonController')->only($crudOnIndex);
     Route::resource('admin/histories', 'AdminHistoryController')->only($crudOnIndex);
-    Route::resource('admin/faqs', 'AdminFaqController')->only($crudOnIndex);
-    Route::get('faqs/datatable', ['as' => 'faqs.CreateDataTablesTanStack', 'uses' => 'AdminFaqController@createDataTablesTanStack']);
-    Route::resource('admin/faq_chapters', 'AdminFaqChapterController')->only($crudOnIndex);
     // create: Artikel aus Bexio abgleichen
     Route::resource('admin/positions', 'AdminPricelistPositionController')->only(['index', 'create', 'edit', 'update', 'destroy']);
     Route::resource('admin/users', 'AdminUserController')->only(['store', 'destroy']);
