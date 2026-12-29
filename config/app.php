@@ -94,6 +94,7 @@ return [
     'sharing_enabled' => env('SHARING_ENABLED', 'false'),
     'application_enabled' => env('APPLICATION_ENABLED', 'false'),
     'api_token' => env('API_TOKEN'),
+    'clock_token' => env('CLOCK_TOKEN'),
 
     /*
     |--------------------------------------------------------------------------
