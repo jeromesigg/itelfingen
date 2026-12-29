@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TaskSummaryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,3 +23,6 @@ Route::middleware('api_token')->get('events/{api_token}', 'AdminEventController@
 Route::middleware('api_token')->get('events_ical/{api_token}', 'AdminEventController@api_ical');
 Route::middleware('api_token')->get('phone_number/{api_token}/number/{number}', 'AdminEventController@getPhoneNumber');
 Route::middleware('api_token')->get('isFree/{api_token}/{days}', 'AdminEventController@isFree');
+
+// Ulanzi-Uhr: nur Anzahl offener Aufgaben, Token im Header (Middleware clock_token)
+Route::middleware('clock_token')->get('tasks/summary', TaskSummaryController::class);

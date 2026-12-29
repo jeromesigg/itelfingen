@@ -5,6 +5,7 @@ namespace App\Http;
 use App\Http\Middleware\APIToken;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckForMaintenanceMode;
+use App\Http\Middleware\ClockToken;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\Role;
@@ -88,5 +89,6 @@ class Kernel extends HttpKernel
         'verified' => EnsureEmailIsVerified::class,
         'role' => Role::class,
         'api_token' => APIToken::class,
+        'clock_token' => ClockToken::class,
     ];
 }

@@ -43,6 +43,7 @@
         <!-- Werte, die Seeder und Code zwingend brauchen -->
         <env name="ADMIN_PASSWORD" value="password" force="true"/>
         <env name="API_TOKEN" value="test-api-token" force="true"/>
+        <env name="CLOCK_TOKEN" value="test-clock-token" force="true"/>
         <!-- Externe Dienste: keine echten Endpunkte -->
         <env name="DEFAULT_SLACK_WEBHOOK_ENDPOINT" value="" force="true"/>
         <env name="GLUTZ_URL" value="http://glutz.test" force="true"/>
